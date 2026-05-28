@@ -44,10 +44,15 @@ function fmt(date, tz, opts) {
   return new Intl.DateTimeFormat('en-US', { ...opts, timeZone: tz }).format(date);
 }
 
+function getETHour(date) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }).formatToParts(date);
+  return parseInt(parts.find(p => p.type === 'hour').value, 10);
+}
+
 function tick() {
   const now = new Date();
-  const bdHour = now.getHours();
-  const period = getPeriod(bdHour);
+  const etHour = getETHour(now);
+  const period = getPeriod(etHour);
 
   if (period !== currentPeriod) {
     currentPeriod = period;
