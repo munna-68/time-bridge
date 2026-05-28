@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian — Time Across Borders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="app-name">Meridian</div>
+
+    <div class="main-section">
+      <div class="icon-wrapper">
+        <i class="ph-duotone ph-moon-stars" id="periodIcon"></i>
+      </div>
+      <p class="greeting" id="greeting">Good Night</p>
+      <h1 class="main-time" id="bangladeshTime">--:--:-- --</h1>
+      <p class="main-date" id="bangladeshDate">---, --- --</p>
+    </div>
+
+    <div class="cards-section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-city">New York · Eastern Time</span>
+          <span class="card-badge">ET</span>
+        </div>
+        <div class="card-time" id="nyTime">--:--:-- --</div>
+        <div class="card-date" id="nyDate">---, --- --</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-city">Chicago · Central Time</span>
+          <span class="card-badge">CT</span>
+        </div>
+        <div class="card-time" id="chiTime">--:--:-- --</div>
+        <div class="card-date" id="chiDate">---, --- --</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-city">Los Angeles · Pacific Time</span>
+          <span class="card-badge">PT</span>
+        </div>
+        <div class="card-time" id="laTime">--:--:-- --</div>
+        <div class="card-date" id="laDate">---, --- --</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
