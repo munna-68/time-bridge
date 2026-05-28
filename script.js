@@ -54,6 +54,7 @@ function tick() {
     document.body.style.background = gradients[period];
     document.getElementById('periodIcon').className = 'ph-duotone ' + icons[period];
     document.getElementById('greeting').textContent = greetings[period];
+    updateDrawerPeriod(period);
   }
 
   document.getElementById('bangladeshTime').textContent =
@@ -69,3 +70,54 @@ function tick() {
 
 tick();
 setInterval(tick, 1000);
+
+const hamburger = document.getElementById('hamburgerBtn');
+const overlay = document.getElementById('overlay');
+const drawer = document.getElementById('drawer');
+const hamburgerIcon = hamburger.querySelector('i');
+
+function openDrawer() {
+  drawer.classList.add('open');
+  overlay.classList.add('visible');
+  document.body.classList.add('drawer-open');
+  hamburgerIcon.className = 'ph-bold ph-x';
+  updateDrawerPeriod(currentPeriod);
+}
+
+function closeDrawer() {
+  drawer.classList.remove('open');
+  overlay.classList.remove('visible');
+  document.body.classList.remove('drawer-open');
+  hamburgerIcon.className = 'ph-bold ph-list';
+}
+
+hamburger.addEventListener('click', () => {
+  if (drawer.classList.contains('open')) {
+    closeDrawer();
+  } else {
+    openDrawer();
+  }
+});
+
+overlay.addEventListener('click', closeDrawer);
+
+let touchStartX = 0;
+let touchStartY = 0;
+drawer.addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+drawer.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+  if (dx > 50 && dx > dy * 1.5) {
+    closeDrawer();
+  }
+}, { passive: true });
+
+function updateDrawerPeriod(period) {
+  document.querySelectorAll('.period-row').forEach((row) => {
+    row.classList.toggle('active', row.dataset.period === period);
+  });
+}
