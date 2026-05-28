@@ -19,7 +19,7 @@
         <i class="ph-duotone ph-moon-stars" id="periodIcon"></i>
       </div>
       <p class="greeting" id="greeting">Good Night</p>
-      <h1 class="main-time" id="bangladeshTime">--:--:-- --</h1>
+      <h1 class="main-time" id="bangladeshTime">--:-- --</h1>
       <p class="main-date" id="bangladeshDate">---, --- --</p>
     </div>
 
@@ -29,7 +29,7 @@
           <span class="card-city">New York · Eastern Time</span>
           <span class="card-badge">ET</span>
         </div>
-        <div class="card-time" id="nyTime">--:--:-- --</div>
+        <div class="card-time" id="nyTime">--:-- --</div>
         <div class="card-date" id="nyDate">---, --- --</div>
       </div>
       <div class="card">
@@ -37,7 +37,7 @@
           <span class="card-city">Chicago · Central Time</span>
           <span class="card-badge">CT</span>
         </div>
-        <div class="card-time" id="chiTime">--:--:-- --</div>
+        <div class="card-time" id="chiTime">--:-- --</div>
         <div class="card-date" id="chiDate">---, --- --</div>
       </div>
       <div class="card">
@@ -45,7 +45,7 @@
           <span class="card-city">Los Angeles · Pacific Time</span>
           <span class="card-badge">PT</span>
         </div>
-        <div class="card-time" id="laTime">--:--:-- --</div>
+        <div class="card-time" id="laTime">--:-- --</div>
         <div class="card-date" id="laDate">---, --- --</div>
       </div>
     </div>
@@ -63,7 +63,7 @@
         <h2 class="drawer-section-title">Time of Day Guide</h2>
         <div class="period-legend">
           <div class="period-row" data-period="dawn">
-            <i class="ph-duotone ph-sunrise period-row-icon"></i>
+            <i class="ph-duotone ph-sun-horizon period-row-icon"></i>
             <div class="period-row-body">
               <div class="period-row-header">
                 <span class="period-dot" style="background:#ff9a5c"></span>
@@ -96,7 +96,7 @@
             </div>
           </div>
           <div class="period-row" data-period="evening">
-            <i class="ph-duotone ph-sunset period-row-icon"></i>
+            <i class="ph-duotone ph-cloud-sun period-row-icon"></i>
             <div class="period-row-body">
               <div class="period-row-header">
                 <span class="period-dot" style="background:#c2410c"></span>
@@ -120,7 +120,38 @@
         </div>
       </div>
 
-
+      <div class="drawer-section">
+        <h2 class="drawer-section-title">About These Timezones</h2>
+        <div class="tz-cards">
+          <div class="tz-card" data-tz="America/New_York">
+            <div class="tz-card-top">
+              <span class="tz-card-name">Eastern Time</span>
+              <span class="card-badge">ET</span>
+            </div>
+            <div class="tz-card-meta">New York, Miami, Boston, Washington D.C.</div>
+            <div class="tz-card-offset" id="offsetET"></div>
+            <div class="tz-card-desc">The most populated US timezone, home to Wall Street and Washington D.C.</div>
+          </div>
+          <div class="tz-card" data-tz="America/Chicago">
+            <div class="tz-card-top">
+              <span class="tz-card-name">Central Time</span>
+              <span class="card-badge">CT</span>
+            </div>
+            <div class="tz-card-meta">Chicago, Dallas, Houston, Nashville</div>
+            <div class="tz-card-offset" id="offsetCT"></div>
+            <div class="tz-card-desc">Covers the American heartland including Chicago and Texas.</div>
+          </div>
+          <div class="tz-card" data-tz="America/Los_Angeles">
+            <div class="tz-card-top">
+              <span class="tz-card-name">Pacific Time</span>
+              <span class="card-badge">PT</span>
+            </div>
+            <div class="tz-card-meta">Los Angeles, San Francisco, Seattle, Portland</div>
+            <div class="tz-card-offset" id="offsetPT"></div>
+            <div class="tz-card-desc">West Coast time, home to Silicon Valley and Hollywood.</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

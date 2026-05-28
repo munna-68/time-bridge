@@ -1,4 +1,4 @@
-const timeOpts = { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true };
+const timeOpts = { hour: 'numeric', minute: '2-digit', hour12: true };
 const dateOpts = { weekday: 'short', month: 'short', day: 'numeric' };
 const zones = [
   { id: 'America/New_York', elTime: 'nyTime', elDate: 'nyDate' },
@@ -15,10 +15,10 @@ const gradients = {
 };
 
 const icons = {
-  dawn: 'ph-sunrise',
+  dawn: 'ph-sun-horizon',
   morning: 'ph-sun-horizon',
   afternoon: 'ph-sun',
-  evening: 'ph-sunset',
+  evening: 'ph-cloud-sun',
   night: 'ph-moon-stars',
 };
 
@@ -55,6 +55,7 @@ function tick() {
     document.getElementById('periodIcon').className = 'ph-duotone ' + icons[period];
     document.getElementById('greeting').textContent = greetings[period];
     updateDrawerPeriod(period);
+    updateOffsets();
   }
 
   document.getElementById('bangladeshTime').textContent =
@@ -82,6 +83,7 @@ function openDrawer() {
   document.body.classList.add('drawer-open');
   hamburgerIcon.className = 'ph-bold ph-x';
   updateDrawerPeriod(currentPeriod);
+  updateOffsets();
 }
 
 function closeDrawer() {
@@ -119,5 +121,51 @@ drawer.addEventListener('touchend', (e) => {
 function updateDrawerPeriod(period) {
   document.querySelectorAll('.period-row').forEach((row) => {
     row.classList.toggle('active', row.dataset.period === period);
+  });
+}
+
+function parseOffset(parts) {
+  const name = parts.find((p) => p.type === 'timeZoneName')?.value || '';
+  const m = name.match(/GMT([+-])(\d{2}):?(\d{2})?/);
+  if (!m) return null;
+  const hrs = parseInt(m[2]);
+  const mins = parseInt(m[3] || '0');
+  const total = hrs + mins / 60;
+  return m[1] === '+' ? total : -total;
+}
+
+function fmtOffset(offset) {
+  if (offset === null) return '';
+  const sign = offset >= 0 ? '+' : '\u2212';
+  const abs = Math.abs(offset);
+  if (Number.isInteger(abs)) return `UTC${sign}${abs}`;
+  const h = Math.floor(abs);
+  const m = Math.round((abs - h) * 60);
+  return `UTC${sign}${h}:${String(m).padStart(2, '0')}`;
+}
+
+function getOffsetStr(tz) {
+  const now = new Date();
+  const jan = new Date(now.getFullYear(), 0, 1);
+  const opts = { timeZone: tz, timeZoneName: 'longOffset' };
+  const nowParts = new Intl.DateTimeFormat('en-US', opts).formatToParts(now);
+  const janParts = new Intl.DateTimeFormat('en-US', opts).formatToParts(jan);
+  const nowOff = parseOffset(nowParts);
+  const stdOff = parseOffset(janParts);
+  if (nowOff === null || stdOff === null) return '';
+  const isDST = nowOff !== stdOff;
+  if (isDST) {
+    return `${fmtOffset(nowOff)} right now \u00B7 ${fmtOffset(stdOff)} in winter`;
+  }
+  return fmtOffset(nowOff);
+}
+
+function updateOffsets() {
+  document.querySelectorAll('.tz-card').forEach((card) => {
+    const tz = card.dataset.tz;
+    const el = card.querySelector('.tz-card-offset');
+    if (tz && el) {
+      el.textContent = getOffsetStr(tz);
+    }
   });
 }

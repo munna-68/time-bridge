@@ -316,4 +316,51 @@ body.drawer-open {
   line-height: 1.3;
 }
 
+.tz-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tz-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+}
+
+.tz-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.tz-card-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tz-card-meta {
+  font-size: 0.72rem;
+  opacity: 0.5;
+  margin-bottom: 6px;
+}
+
+.tz-card-offset {
+  font-size: 0.72rem;
+  color: #fff;
+  opacity: 0.65;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.tz-card-desc {
+  font-size: 0.7rem;
+  opacity: 0.35;
+  line-height: 1.35;
+}
 
